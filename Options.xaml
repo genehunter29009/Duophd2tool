@@ -1,0 +1,92 @@
+﻿<ResourceDictionary x:Class="Duophd2tool.Options"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:Duophd2tool">
+
+    <DataTemplate x:Key="Duophd2tool_Options">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="10">
+
+                <!-- Title -->
+                <TextBlock Text="Duophd2tool – PHD2 Exposure per Filter"
+                           FontWeight="Bold"
+                           FontSize="16"
+                           Margin="0,0,0,10"/>
+
+                <!-- Status -->
+                <TextBlock Text="{Binding StatusText}"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,10"/>
+
+                <!-- AutoStart with NINA (label on the left) -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="AutoStart with NINA"
+               VerticalAlignment="Center"
+               Margin="0,0,8,0"/>
+                    <CheckBox IsChecked="{Binding AutoStart}"
+              VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Manual Start Stop (label on the left) -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                    <TextBlock Text="Manual Start Stop"
+               VerticalAlignment="Center"
+               Margin="0,0,8,0"/>
+                    <Button Content="Start"
+            Command="{Binding StartCommand}"
+            Padding="12,4"
+            Margin="0,0,8,0"/>
+                    <Button Content="Stop"
+            Command="{Binding StopCommand}"
+            Padding="12,4"/>
+                </StackPanel>   
+
+                <!-- Filter grid -->
+                <DataGrid ItemsSource="{Binding FilterSettings}"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          CanUserDeleteRows="False"
+                          HeadersVisibility="Column"
+                          MaxHeight="250"
+                          Margin="0,0,0,15">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Filter"
+                                            Binding="{Binding FilterName}"
+                                            IsReadOnly="True"
+                                            Width="*"/>
+                        <DataGridTextColumn Header="Exposure (s)"
+                                            Binding="{Binding ExposureSeconds, UpdateSourceTrigger=PropertyChanged}"
+                                            Width="120"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!-- Log viewer -->
+                <DockPanel Margin="0,0,0,5">
+                    <TextBlock Text="Log"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"/>
+                    <Button Content="Clear"
+                            Command="{Binding ClearLogCommand}"
+                            HorizontalAlignment="Right"
+                            Padding="10,2"/>
+                </DockPanel>
+
+                <ListBox ItemsSource="{Binding LogEntries}"
+         Height="180"
+         FontFamily="Consolas"
+         FontSize="11"
+         Background="#1E1E1E"
+         Foreground="White"
+         BorderBrush="#444"
+         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+         ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+
+                <TextBlock Margin="0,12,0,0"
+                           FontStyle="Italic"
+                           Foreground="Gray"
+                           Text="Gain is not supported by the PHD2 Event Server API."/>
+            </StackPanel>
+        </ScrollViewer>
+    </DataTemplate>
+
+</ResourceDictionary>
